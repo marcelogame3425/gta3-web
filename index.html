@@ -3,62 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu GTA 3 Web Emulator</title>
+    <title>GTA 3 Web Port Edition</title>
     <style>
         body {
-            background-color: #111;
-            color: #fff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0b0d;
+            color: #f1f1f1;
+            font-family: 'Impact', 'Arial Black', sans-serif;
             text-align: center;
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            overflow: hidden;
         }
-        h1 { color: #ff0055; margin-bottom: 5px; }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #222;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url('https://unsplash.com') no-repeat center center/cover;
         }
-        iframe {
-            width: 100%;
-            height: 600px;
+        h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 3px 3px 0px #ff0055, -3px -3px 0px #00d2ff;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .options {
+            display: flex;
+            gap: 30px;
+            max-width: 800px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 250px;
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0055;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+        }
+        .card h2 {
+            margin: 10px 0;
+            font-size: 1.8rem;
+        }
+        .card.ps2 h2 { color: #004bff; }
+        .card.pc h2 { color: #00ff66; }
+        .card p {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        .game-frame {
+            display: none;
+            width: 100vw;
+            height: 100vh;
             border: none;
-            border-radius: 5px;
             background: #000;
         }
-        .instrucoes {
-            margin-top: 15px;
-            text-align: left;
-            background: #333;
-            padding: 15px;
+        .back-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: #ff0055;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
             border-radius: 5px;
+            cursor: pointer;
+            z-index: 9999;
         }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 8px; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Meu Espaço GTA 3 - PS2 Web</h1>
-        <p>Rode o seu GTA 3 direto pelo navegador usando emulação WebAssembly estável.</p>
-        
-        <!-- Emulador incorporado seguro rodando via GitHub Pages do Purei -->
-        <iframe src="https://purei.org" allow="gamepad; fullscreen"></iframe>
+    <!-- Botão de Voltar para o Menu -->
+    <button class="back-btn" id="backBtn" onclick="voltarAoMenu()">⬅ VOLTAR AO MENU</button>
 
-        <div class="instrucoes">
-            <h3>🎮 Como Jogar o seu GTA 3 aqui:</h3>
-            <ul>
-                <li>Clique no botão <strong>"Browse"</strong> dentro do emulador acima.</li>
-                <li>Selecione o arquivo do seu jogo (formatos suportados: <strong>.ISO</strong>, <strong>.CSO</strong> ou <strong>.CHD</strong>).</li>
-                <li>O jogo vai carregar e iniciar automaticamente na tela.</li>
-                <li>Você pode conectar um <strong>Controle USB/Bluetooth</strong> no computador para jogar perfeitamente.</li>
-            </ul>
+    <!-- Menu de Escolha Inicial -->
+    <div class="menu-container" id="menu">
+        <h1>GTA 3: SELECIONE O PORT</h1>
+        <div class="options">
+            <!-- Opção PlayStation 2 -->
+            <div class="card ps2" onclick="iniciarJogo('https://playjs.purei.org/')">
+                <h2>PS2 PORT</h2>
+                <p>Emulação nativa via WebAssembly. Requer que você arraste seu arquivo .ISO para a tela.</p>
+            </div>
+            <!-- Opção PC Engine -->
+            <div class="card pc" onclick="iniciarJogo('https://github.io')">
+                <h2>PC PORT (re3)</h2>
+                <p>Engine nativa portada diretamente para o navegador. Desempenho e FPS superiores.</p>
+            </div>
         </div>
     </div>
 
+    <!-- Container dos Iframe Ports -->
+    <iframe class="game-frame" id="gameIframe" allow="gamepad; fullscreen; keyboard"></iframe>
+
+    <script>
+        function iniciarJogo(url) {
+            document.getElementById('menu').style.display = 'none';
+            const iframe = document.getElementById('gameIframe');
+            iframe.src = url;
+            iframe.style.display = 'block';
+            document.getElementById('backBtn').style.display = 'block';
+        }
+
+        function voltarAoMenu() {
+            document.getElementById('gameIframe').style.display = 'none';
+            document.getElementById('gameIframe').src = '';
+            document.getElementById('backBtn').style.display = 'none';
+            document.getElementById('menu').style.display = 'flex';
+        }
+    </script>
 </body>
 </html>
