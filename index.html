@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu GTA 3 Web Emulator</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { color: #ff0055; margin-bottom: 5px; }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 5px;
+            background: #000;
+        }
+        .instrucoes {
+            margin-top: 15px;
+            text-align: left;
+            background: #333;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Meu Espaço GTA 3 - PS2 Web</h1>
+        <p>Rode o seu GTA 3 direto pelo navegador usando emulação WebAssembly estável.</p>
+        
+        <!-- Emulador incorporado seguro rodando via GitHub Pages do Purei -->
+        <iframe src="https://purei.org" allow="gamepad; fullscreen"></iframe>
+
+        <div class="instrucoes">
+            <h3>🎮 Como Jogar o seu GTA 3 aqui:</h3>
+            <ul>
+                <li>Clique no botão <strong>"Browse"</strong> dentro do emulador acima.</li>
+                <li>Selecione o arquivo do seu jogo (formatos suportados: <strong>.ISO</strong>, <strong>.CSO</strong> ou <strong>.CHD</strong>).</li>
+                <li>O jogo vai carregar e iniciar automaticamente na tela.</li>
+                <li>Você pode conectar um <strong>Controle USB/Bluetooth</strong> no computador para jogar perfeitamente.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
